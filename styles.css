@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Navigation active state */
+.nav-btn.active {
+    color: #b91c1c;
+    background-color: #fef2f2;
+}
+
+/* Origin cards */
+.origin-card.active {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
+}
+
+.origin-card.active .origin-content {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Timeline */
+.timeline-item.active .timeline-details {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* School cards */
+.school-card.active {
+    border-color: #b91c1c;
+}
+
+.school-card.active .school-content {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Legacy cards */
+.legacy-card.active .legacy-content {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Quiz buttons */
+.quiz-btn {
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: left;
+    padding: 1rem;
+    border: 2px solid #e5e5e5;
+    margin-bottom: 0.5rem;
+}
+
+.quiz-btn:hover:not(:disabled) {
+    border-color: #b91c1c;
+    background-color: #fef2f2;
+}
+
+.quiz-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.quiz-btn.correct {
+    background-color: #f0fdf4;
+    border-color: #16a34a;
+    color: #14532d;
+}
+
+.quiz-btn.incorrect {
+    background-color: #fef2f2;
+    border-color: #b91c1c;
+    color: #7f1d1d;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b91c1c;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #991b1b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline-item {
+        padding-left: 2rem;
+    }
+}
+
+/* Выравнивание карточек учёных */
+.scientist-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.scientist-card>div:first-child {
+    flex-shrink: 0;
+}
+
+.scientist-card>div:last-child {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Одинаковая высота изображений */
+.scientist-card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center top;
+}

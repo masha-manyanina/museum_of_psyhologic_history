@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуальный музей истории отечественной психологии</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-neutral-50 text-neutral-900 font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur border-b border-neutral-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 font-bold text-xl tracking-tight text-red-700">
+                    МУЗЕЙ ПСИХОЛОГИИ
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="scrollToSection('home')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Главная</button>
+                    <button onclick="scrollToSection('origins')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Истоки</button>
+                    <button onclick="scrollToSection('timeline')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Хронология</button>
+                    <button onclick="scrollToSection('scientists')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Учёные</button>
+                    <button onclick="scrollToSection('schools')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Школы</button>
+                    <button onclick="scrollToSection('legacy')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Наследие</button>
+                    <button onclick="scrollToSection('quiz')"
+                        class="nav-btn px-4 py-2 text-sm font-medium uppercase tracking-wide transition-all text-neutral-600 hover:text-red-700">Тест</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=1920&h=1080&fit=crop&sat=-100"
+                alt="Museum Interior" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-neutral-50"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto">
+            <h1 class="font-bold text-6xl md:text-8xl lg:text-9xl tracking-tighter mb-6 leading-none">
+                МУЗЕЙ<br>
+                <span class="text-red-700">ИСТОРИИ</span><br>
+                ПСИХОЛОГИИ
+            </h1>
+            <p class="text-lg md:text-xl text-neutral-600 mb-10 max-w-2xl mx-auto font-light tracking-wide">
+                Отечественная психология XIX — начала XX века
+            </p>
+            <button onclick="scrollToSection('origins')"
+                class="inline-flex items-center px-8 py-4 bg-red-700 text-white text-sm font-bold uppercase tracking-widest rounded-none hover:bg-red-800 transition-all">
+                Начать экскурсию
+                <svg class="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section I: Origins -->
+    <section id="origins" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-6">
+                    ЗАЛ I. <span class="text-red-700">ИСТОКИ</span>
+                </h2>
+                <p class="text-lg text-neutral-600 max-w-3xl leading-relaxed">
+                    Русская психологическая мысль зародилась на пересечении философских традиций,
+                    православного богословия, естественных наук и университетского образования.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="origin-card group border-2 border-neutral-200 p-8 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleOrigin(0)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl tracking-tight">ФИЛОСОФИЯ</h3>
+                        <span class="text-3xl font-light text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Влияние западноевропейской и русской религиозной философии</p>
+                    <div class="origin-content hidden space-y-4 pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            До середины XIX века вопросы психологии изучались в рамках философии.
+                            Российские мыслители XVIII–XIX веков (А. Радищев, П. Чаадаев) поднимали
+                            проблемы природы личности, свободы воли, роли воспитания.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed">
+                            Русская философия второй половины XIX века фокусировалась на проблемах
+                            человеческого сознания, нравственного развития и смысла жизни, стремясь
+                            понять человека как целостное существо.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="origin-card group border-2 border-neutral-200 p-8 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleOrigin(1)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl tracking-tight">ПРАВОСЛАВНАЯ ТРАДИЦИЯ</h3>
+                        <span class="text-3xl font-light text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Богословские труды о природе человека и душе</p>
+                    <div class="origin-content hidden space-y-4 pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Православная традиция оказала большое влияние на представления о внутреннем
+                            мире человека. В религиозной литературе рассматривались вопросы нравственного
+                            выбора, воли, эмоций, памяти и самосознания.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed">
+                            Хотя эти рассуждения не были научными в современном понимании, они способствовали
+                            накоплению знаний о психической жизни человека и создали духовную основу для
+                            будущей науки.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="origin-card group border-2 border-neutral-200 p-8 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleOrigin(2)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl tracking-tight">ФИЗИОЛОГИЯ</h3>
+                        <span class="text-3xl font-light text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Естественнонаучный подход к изучению психики</p>
+                    <div class="origin-content hidden space-y-4 pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Развитие физиологии, анатомии и медицины в XIX веке стало решающим фактором.
+                            Учёные начали изучать строение нервной системы и функции головного мозга.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed">
+                            Сформировалось представление о том, что психические процессы связаны с работой
+                            нервной системы и могут быть исследованы объективными методами. Российские
+                            учёные уделяли особое внимание физиологическим механизмам психики.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="origin-card group border-2 border-neutral-200 p-8 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleOrigin(3)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl tracking-tight">УНИВЕРСИТЕТЫ</h3>
+                        <span class="text-3xl font-light text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Создание научных центров и лабораторий</p>
+                    <div class="origin-content hidden space-y-4 pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            После реформ Александра II начался быстрый рост системы образования.
+                            Развивались университетские центры в Москве, Санкт-Петербурге, Казани,
+                            Киеве и Одессе.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed">
+                            Здесь формировались первые научные школы, создавались психологические
+                            лаборатории и кабинеты. К концу XIX века в университетах появилась
+                            возможность проводить систематические эксперименты с современным оборудованием.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section II: Timeline -->
+    <section id="timeline" class="py-24 md:py-32 bg-neutral-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-16">
+                ЗАЛ II. <span class="text-red-700">ХРОНОЛОГИЯ</span>
+            </h2>
+
+            <div class="space-y-6">
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(0)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1829</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Рождение И. М. Сеченова</h3>
+                    <p class="text-neutral-600 mb-4">Будущий основоположник русской физиологической школы</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Иван Михайлович Сеченов (1829–1905) получил медицинское образование и
+                            много лет занимался исследованиями в области физиологии. Его работа
+                            «Рефлексы головного мозга» (1863) стала переломным моментом в истории
+                            отечественной психологии.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(1)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1863</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">«Рефлексы головного мозга»</h3>
+                    <p class="text-neutral-600 mb-4">Революционная работа Сеченова</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Сеченов впервые предложил рассматривать психическую деятельность как
+                            результат работы нервной системы. Главная идея: любые действия человека
+                            имеют рефлекторную природу, даже мышление и волевые действия.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            Особое значение имело открытие центрального торможения — способности
+                            нервной системы задерживать рефлекторные реакции, что объяснило механизмы
+                            самоконтроля и внимания.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(2)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1879</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Лаборатория В. Вундта</h3>
+                    <p class="text-neutral-600 mb-4">Первая в мире психологическая лаборатория в Лейпциге</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Немецкий психолог Вильгельм Вундт открыл первую экспериментальную
+                            психологическую лабораторию, что показало возможность изучения психических
+                            явлений с помощью эксперимента.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            Российские учёные внимательно следили за этими достижениями и стремились
+                            внедрять экспериментальные методы в отечественную науку.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(3)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1885</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Московское психологическое общество</h3>
+                    <p class="text-neutral-600 mb-4">Основано при Московском университете</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Н. Я. Грот возглавил Московское психологическое общество, которое стало
+                            важным центром развития отечественной психологии.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            Грот выступал за объединение философских знаний о человеке и экспериментальных
+                            методов исследования, подчёркивал необходимость комплексного изучения человека.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(4)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1904</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Нобелевская премия И. П. Павлова</h3>
+                    <p class="text-neutral-600 mb-4">За исследования физиологии пищеварения</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Иван Павлов стал первым российским лауреатом Нобелевской премии в области
+                            естественных наук. В ходе экспериментов он открыл условные рефлексы, доказав,
+                            что организм способен формировать новые реакции в результате обучения.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(5)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1907</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Объективная психология Бехтерева</h3>
+                    <p class="text-neutral-600 mb-4">Публикация трудов по рефлексологии</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Владимир Бехтерев создал объективную психологию (рефлексологию), считая,
+                            что психологические исследования должны основываться на наблюдаемых фактах,
+                            а не на субъективных переживаниях.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            Он организовал Психоневрологический институт в Санкт-Петербурге и одним из
+                            первых начал изучать психологию толпы и коллективное поведение.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(6)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1912</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Психологический институт Челпанова</h3>
+                    <p class="text-neutral-600 mb-4">Открытие первого специализированного института в Москве</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Георгий Челпанов создал Психологический институт при Московском университете,
+                            который считался одним из самых современных психологических центров Европы.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            В институте использовалось новейшее оборудование для исследования памяти,
+                            внимания, восприятия и других психических явлений.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item bg-white p-8 border-l-4 border-red-700 cursor-pointer hover:shadow-lg transition-all"
+                    onclick="toggleTimeline(7)">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-4xl font-bold text-red-700">1917</span>
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Завершение дореволюционного этапа</h3>
+                    <p class="text-neutral-600 mb-4">Конец классического периода русской психологии</p>
+                    <div class="timeline-details hidden pt-4 border-t border-neutral-200">
+                        <p class="text-neutral-700 leading-relaxed">
+                            К этому времени российская психология превратилась в самостоятельную научную
+                            дисциплину с собственными теориями, методами и научными учреждениями.
+                        </p>
+                        <p class="text-neutral-700 leading-relaxed mt-3">
+                            Были созданы крупнейшие научные школы, определившие дальнейшее развитие
+                            психологии не только в России, но и во всём мире.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Section: Учёные -->
+<section id="scientists" class="py-24 md:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-16">
+            ЗАЛ III. <span class="text-red-700">УЧЁНЫЕ</span>
+        </h2>
+
+        <!-- Первые три учёных -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Сеченов -->
+            <div
+                class="scientist-card bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all flex flex-col">
+                <div class="relative h-96 overflow-hidden bg-neutral-200 flex-shrink-0">
+                    <img src="sechenov.jpg" alt="Иван Сеченов"
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-white p-6">
+                        <h3 class="font-bold text-2xl mb-1">ИВАН СЕЧЕНОВ</h3>
+                        <p class="text-neutral-600 text-sm">1829–1905</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <p class="text-neutral-600 mb-4 leading-relaxed">
+                        Основоположник отечественной физиологической школы.
+                        Автор труда «Рефлексы головного мозга» (1863).
+                    </p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Открыл центральное торможение</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Создал рефлекторную теорию</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Заложил основы объективной психологии</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Факт:</span> Книга была запрещена
+                            цензурой как «подрывающая основы нравственности»
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Павлов -->
+            <div
+                class="scientist-card bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all flex flex-col">
+                <div class="relative h-96 overflow-hidden bg-neutral-200 flex-shrink-0">
+                    <img src="pavlov.jpg" alt="Иван Павлов"
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-white p-6">
+                        <h3 class="font-bold text-2xl mb-1">ИВАН ПАВЛОВ</h3>
+                        <p class="text-neutral-600 text-sm">1849–1936</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <p class="text-neutral-600 mb-4 leading-relaxed">
+                        Физиолог, создатель учения о высшей нервной деятельности.
+                        Первый российский нобелевский лауреат.
+                    </p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Открыл условные рефлексы</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Разработал учение о типах ВНД</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Нобелевская премия 1904 года</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Факт:</span> Получил Нобелевскую премию
+                            за исследования пищеварения
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бехтерев -->
+            <div
+                class="scientist-card bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all flex flex-col">
+                <div class="relative h-96 overflow-hidden bg-neutral-200 flex-shrink-0">
+                    <img src="bekhterev.jpg" alt="Владимир Бехтерев"
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-white p-6">
+                        <h3 class="font-bold text-2xl mb-1">ВЛАДИМИР БЕХТЕРЕВ</h3>
+                        <p class="text-neutral-600 text-sm">1857–1927</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <p class="text-neutral-600 mb-4 leading-relaxed">
+                        Невропатолог, психиатр и психолог.
+                        Создатель рефлексологии и социальной психологии.
+                    </p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Разработал коллективную рефлексологию</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Создал Психоневрологический институт</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Изучал психологию толпы</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Факт:</span> Основал первый российский
+                            журнал по психологии
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Последние два учёных - по центру -->
+        <div class="flex flex-col md:flex-row gap-8 justify-center items-stretch max-w-5xl mx-auto">
+            <!-- Челпанов -->
+            <div
+                class="scientist-card bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all flex flex-col flex-1">
+                <div class="relative h-96 overflow-hidden bg-neutral-200 flex-shrink-0">
+                    <img src="chelpanov.jpg" alt="Георгий Челпанов"
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-white p-6">
+                        <h3 class="font-bold text-2xl mb-1">ГЕОРГИЙ ЧЕЛПАНОВ</h3>
+                        <p class="text-neutral-600 text-sm">1862–1936</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <p class="text-neutral-600 mb-4 leading-relaxed">
+                        Философ и психолог. Основатель первой экспериментальной
+                        психологической лаборатории в России.
+                    </p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Основал Психологический институт (1912)</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Разработал теорию восприятия</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Создал школу экспериментальной психологии</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Факт:</span> Его учебник стал первым
+                            русским руководством по экспериментальной психологии
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Лазурский -->
+            <div
+                class="scientist-card bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all flex flex-col flex-1">
+                <div class="relative h-96 overflow-hidden bg-neutral-200 flex-shrink-0">
+                    <img src="lazursky.jpg" alt="Александр Лазурский"
+                        class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="absolute bottom-0 left-0 right-0 bg-white p-6">
+                        <h3 class="font-bold text-2xl mb-1">АЛЕКСАНДР ЛАЗУРСКИЙ</h3>
+                        <p class="text-neutral-600 text-sm">1874–1917</p>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <p class="text-neutral-600 mb-4 leading-relaxed">
+                        Психиатр и психолог. Основоположник дифференциальной психологии
+                        и психодиагностики.
+                    </p>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Разработал типологию личностей</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Создал метод естественного эксперимента</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-red-700 mr-2">▸</span>
+                            <span class="text-sm text-neutral-700">Заложил основы психологии личности</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Факт:</span> «Очерк науки о характерах» (1908)
+                            стал первым руководством по психологии личности
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок: Эксперименты Павлова -->
+<div class="mt-24">
+    <h3 class="font-bold text-3xl md:text-4xl tracking-tight mb-12 text-center">
+        ЭКСПЕРИМЕНТЫ <span class="text-red-700">ПАВЛОВА</span>
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Карточка 1: Условные рефлексы -->
+        <div class="bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all">
+            <div class="h-72 overflow-hidden bg-neutral-200">
+                <img src="pavlov-experiment1.jpg" alt="Эксперимент с условными рефлексами"
+                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+            </div>
+            <div class="p-6">
+                <h4 class="font-bold text-xl mb-3">УСЛОВНЫЕ РЕФЛЕКСЫ</h4>
+                <p class="text-neutral-600 text-sm leading-relaxed mb-4">
+                    Классический эксперимент: после многократного сочетания звука
+                    колокольчика с кормлением у собак вырабатывалась реакция
+                    слюноотделения на звук.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Нейтральный стимул + пища</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Формирование связи в мозге</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Реакция на сигнал без пищи</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Лаборатория -->
+        <div class="bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all">
+            <div class="h-72 overflow-hidden bg-neutral-200">
+                <img src="pavlov-lab.jpg" alt="Лаборатория Павлова"
+                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+            </div>
+            <div class="p-6">
+                <h4 class="font-bold text-xl mb-3">ЛАБОРАТОРНЫЕ ИССЛЕДОВАНИЯ</h4>
+                <p class="text-neutral-600 text-sm leading-relaxed mb-4">
+                    Павлов создал «башню молчания» — специальную лабораторию для
+                    изучения пищеварения и нервной деятельности в контролируемых
+                    условиях.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Изоляция от внешних раздражителей</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Точные измерения реакций</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-red-700 mr-2 text-sm">▸</span>
+                        <span class="text-xs text-neutral-700">Объективные данные</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка 3: Схема эксперимента (на всю ширину) -->
+        <div
+            class="md:col-span-2 bg-neutral-50 border-2 border-neutral-200 overflow-hidden hover:border-red-700 transition-all">
+            <div class="grid md:grid-cols-2">
+                <div class="h-64 md:h-80 overflow-hidden bg-neutral-200">
+                    <img src="pavlov-diagram.jpg" alt="Схема эксперимента Павлова"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <div class="p-8 flex flex-col justify-center">
+                    <h4 class="font-bold text-2xl mb-4">МЕТОДИКА ИССЛЕДОВАНИЯ</h4>
+                    <p class="text-neutral-600 leading-relaxed mb-6">
+                        В 1904 году Павлов получил Нобелевскую премию за исследования
+                        пищеварения. Его методика позволила доказать, что поведение
+                        формируется под воздействием внешней среды через механизмы
+                        обучения.
+                    </p>
+                    <div class="bg-red-50 p-4 border-l-4 border-red-700">
+                        <p class="text-xs text-neutral-700 italic">
+                            <span class="font-bold not-italic">Значение:</span>
+                            Открытие условных рефлексов заложило основу для развития
+                            бихевиоризма и современной психологии обучения
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Section IV: Scientific Schools -->
+    <section id="schools" class="py-24 md:py-32 bg-neutral-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-16">
+                ЗАЛ IV. <span class="text-red-700">НАУЧНЫЕ ШКОЛЫ</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="school-card bg-white p-8 border-2 border-neutral-200 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleSchool(0)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl">РЕФЛЕКТОРНАЯ ПСИХОЛОГИЯ</h3>
+                        <span class="text-3xl text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Изучение психики через рефлекторную деятельность</p>
+                    <div class="school-content hidden space-y-4">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Основана на идеях Сеченова о рефлекторной природе психики. Павлов развил
+                            эти идеи в учении об условных рефлексах, показав механизмы формирования
+                            новых поведенческих реакций.
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Представители:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">И. М. Сеченов</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">И. П. Павлов</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">В. М. Бехтерев</span>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-50 p-4">
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Основные принципы:</h4>
+                            <ul class="space-y-1 text-sm text-neutral-700">
+                                <li>• Объективные методы исследования</li>
+                                <li>• Связь с физиологией</li>
+                                <li>• Изучение роли нервной системы</li>
+                                <li>• Отказ от философского объяснения</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-card bg-white p-8 border-2 border-neutral-200 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleSchool(1)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl">ЭКСПЕРИМЕНТАЛЬНАЯ ПСИХОЛОГИЯ</h3>
+                        <span class="text-3xl text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Лабораторное изучение психических процессов</p>
+                    <div class="school-content hidden space-y-4">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Исследование ощущений, восприятия, памяти, внимания с помощью точных
+                            научных методов и специальных приборов для измерения времени реакции
+                            и точности восприятия.
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Представители:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">Г. И. Челпанов</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">Н. Н. Ланге</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">А. А. Токарский</span>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-50 p-4">
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Методы:</h4>
+                            <ul class="space-y-1 text-sm text-neutral-700">
+                                <li>• Измерение времени реакции</li>
+                                <li>• Эксперименты с органами чувств</li>
+                                <li>• Лабораторные исследования</li>
+                                <li>• Проверка гипотез</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-card bg-white p-8 border-2 border-neutral-200 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleSchool(2)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl">ПСИХОЛОГИЯ ЛИЧНОСТИ</h3>
+                        <span class="text-3xl text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Исследование индивидуальных различий</p>
+                    <div class="school-content hidden space-y-4">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Изучение человека как целостной системы с уникальными особенностями
+                            характера, темперамента и способностей. Лазурский разработал метод
+                            естественного эксперимента — наблюдение в привычной среде.
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Представители:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">А. Ф. Лазурский</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">П. Ф. Лесгафт</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">В. М. Бехтерев</span>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-50 p-4">
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Уровни личности:</h4>
+                            <ul class="space-y-1 text-sm text-neutral-700">
+                                <li>• Низший — приспособление к среде</li>
+                                <li>• Средний — активное взаимодействие</li>
+                                <li>• Высший — преобразование мира</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="school-card bg-white p-8 border-2 border-neutral-200 cursor-pointer hover:border-red-700 transition-all"
+                    onclick="toggleSchool(3)">
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="font-bold text-2xl">ПЕДАГОГИЧЕСКАЯ ПСИХОЛОГИЯ</h3>
+                        <span class="text-3xl text-red-700">+</span>
+                    </div>
+                    <p class="text-neutral-600 mb-4">Применение в образовании и воспитании</p>
+                    <div class="school-content hidden space-y-4">
+                        <p class="text-neutral-700 leading-relaxed">
+                            Исследование особенностей развития ребёнка, закономерностей обучения,
+                            формирования личности. Изучение детской психики, развития речи,
+                            памяти и эмоциональной сферы.
+                        </p>
+                        <div>
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Представители:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">К. Д. Ушинский</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">П. Ф. Каптерев</span>
+                                <span class="px-3 py-1 bg-red-700 text-white text-xs font-bold">А. П. Нечаев</span>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-50 p-4">
+                            <h4 class="font-bold text-sm uppercase tracking-wide mb-2">Направления:</h4>
+                            <ul class="space-y-1 text-sm text-neutral-700">
+                                <li>• Возрастная психология</li>
+                                <li>• Психология обучения</li>
+                                <li>• Психология развития</li>
+                                <li>• Методы диагностики</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section V: Legacy -->
+    <section id="legacy" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-16">
+                ЗАЛ V. <span class="text-red-700">НАСЛЕДИЕ</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="legacy-card bg-neutral-50 p-8 border-2 border-neutral-200 hover:border-red-700 transition-all cursor-pointer"
+                    onclick="toggleLegacy(0)">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="font-bold text-xl mb-3">НЕЙРОПСИХОЛОГИЯ</h3>
+                    <p class="text-neutral-600 text-sm mb-4">Учение о локализации функций</p>
+                    <div class="legacy-content hidden">
+                        <p class="text-neutral-700 text-sm leading-relaxed mb-3">
+                            На основе идей Выготского А. Р. Лурия разработал нейропсихологию —
+                            науку о мозговой организации психических процессов.
+                        </p>
+                        <p class="text-neutral-700 text-sm">
+                            <span class="font-bold">Влияние:</span> Методы диагностики и реабилитации
+                            при поражениях мозга используются worldwide.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legacy-card bg-neutral-50 p-8 border-2 border-neutral-200 hover:border-red-700 transition-all cursor-pointer"
+                    onclick="toggleLegacy(1)">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="font-bold text-xl mb-3">ОБРАЗОВАНИЕ</h3>
+                    <p class="text-neutral-600 text-sm mb-4">Психолого-педагогические подходы</p>
+                    <div class="legacy-content hidden">
+                        <p class="text-neutral-700 text-sm leading-relaxed mb-3">
+                            Типологии учащихся, методы диагностики, возрастные особенности развития
+                            стали основой современной педагогики.
+                        </p>
+                        <p class="text-neutral-700 text-sm">
+                            <span class="font-bold">Деятели:</span> Л. С. Выготский, А. Н. Леонтьев,
+                            Д. Б. Эльконин.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legacy-card bg-neutral-50 p-8 border-2 border-neutral-200 hover:border-red-700 transition-all cursor-pointer"
+                    onclick="toggleLegacy(2)">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h3 class="font-bold text-xl mb-3">МЕДИЦИНА</h3>
+                    <p class="text-neutral-600 text-sm mb-4">Психосоматика и неврология</p>
+                    <div class="legacy-content hidden">
+                        <p class="text-neutral-700 text-sm leading-relaxed mb-3">
+                            Рефлексотерапия, учение о высшей нервной деятельности, психиатрия —
+                            всё это основано на работах Павлова и Бехтерева.
+                        </p>
+                        <p class="text-neutral-700 text-sm">
+                            <span class="font-bold">Применение:</span> Лечение неврозов,
+                            психосоматических расстройств.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legacy-card bg-neutral-50 p-8 border-2 border-neutral-200 hover:border-red-700 transition-all cursor-pointer"
+                    onclick="toggleLegacy(3)">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h3 class="font-bold text-xl mb-3">ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</h3>
+                    <p class="text-neutral-600 text-sm mb-4">Кибернетика и когнитивные науки</p>
+                    <div class="legacy-content hidden">
+                        <p class="text-neutral-700 text-sm leading-relaxed mb-3">
+                            Моделирование нервной деятельности, теория функциональных систем
+                            П. К. Анохина легли в основу кибернетики.
+                        </p>
+                        <p class="text-neutral-700 text-sm">
+                            <span class="font-bold">Современность:</span> Нейросети,
+                            машинное обучение, AI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-neutral-900 text-white p-12 text-center">
+                <blockquote class="font-bold text-2xl md:text-3xl mb-6 leading-tight italic">
+                    «Психология должна стать такой же точной наукой, как физика и химия,
+                    опираясь на объективные методы исследования»
+                </blockquote>
+                <cite class="text-neutral-400 not-italic text-lg">— И. М. Сеченов</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-24 md:py-32 bg-neutral-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-bold text-5xl md:text-6xl tracking-tight mb-4 text-center">
+                <span class="text-red-700">ТЕСТ</span>
+            </h2>
+            <p class="text-center text-neutral-600 mb-12">Проверьте свои знания</p>
+
+            <div id="quiz-container" class="space-y-6"></div>
+
+            <div id="quiz-result" class="hidden mt-8 text-center p-8 bg-red-700 text-white">
+                <p class="text-3xl font-bold mb-2" id="result-text"></p>
+                <p class="text-red-200" id="result-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-neutral-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4 uppercase tracking-wide">Источники</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Ярошевский М. Г. История психологии. — М., 1985</li>
+                        <li>• Шульц Д., Шульц С. История современной психологии. — СПб., 2003</li>
+                        <li>• Братусь Б. С. Русская, советская, российская психология. — М., 2000</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4 uppercase tracking-wide">Изображения</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Портреты учёных: Wikimedia Commons</li>
+                        <li>• Фоновые изображения: Unsplash</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-neutral-800 pt-8 text-center text-sm">
+                <p class="mb-2">© 2026 Виртуальный музей истории отечественной психологии</p>
+                <p class="text-neutral-500">Авторы: Солдатова Вероника, Манянина Мария</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
