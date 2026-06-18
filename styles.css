@@ -148,3 +148,9 @@ body {
     object-fit: cover;
     object-position: center top;
 }
+
+
+/* Поднятие фотографий учёных */
+.scientist-card img {
+    transform: translateY(-8%);
+}
